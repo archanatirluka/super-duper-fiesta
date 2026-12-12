@@ -1,1 +1,82 @@
+-- ============================================================================
+-- Module 01: Basic Selections, Filtering, and Sorting
+-- Dialect: MySQL
+-- Database: school_management_db
+-- ============================================================================
+
+USE school_management_db;
+
+-- 1. Retrieve all active students ordered alphabetically by name
+SELECT 
+    Student_ID, 
+    Full_Name, 
+    Class_Or_Programme, 
+    Email
+FROM Students
+WHERE Enrollment_Status = 'Active'
+ORDER BY Full_Name ASC;
+
+-- 2. List all courses in the Computer Science or Data Science departments
+SELECT 
+    Course_Code, 
+    Course_Name, 
+    Department, 
+    Credits, 
+    Course_Fee
+FROM Courses
+WHERE Department IN ('Computer Science', 'Data Science')
+ORDER BY Course_Fee DESC;
+
+-- 3. Find all fee transactions paid via UPI or Bank Transfer above ₹20,000
+SELECT 
+    Receipt_Number, 
+    Student_ID, 
+    Amount_Paid, 
+    Payment_Mode, 
+    Payment_Date
+FROM Fee_Transactions
+WHERE Payment_Mode IN ('UPI', 'Bank Transfer')
+  AND Amount_Paid > 20000.00
+ORDER BY Payment_Date DESC;
+
+-- 4. Identify enrolments with low attendance (below 80%) for academic review
+SELECT 
+    Enrolment_ID, 
+    Student_ID, 
+    Course_ID, 
+    Attendance_Percentage, 
+    Grade
+FROM Enrolments
+WHERE Attendance_Percentage < 80.00
+ORDER BY Attendance_Percentage ASC;
+
+-- 5. Find ongoing enrolments where final grades have not yet been assigned
+SELECT 
+    Enrolment_ID, 
+    Student_ID, 
+    Course_ID, 
+    Enrolment_Date
+FROM Enrolments
+WHERE Grade IS NULL;
+
+-- 6. Search for students enrolled in any B.Tech or B.Sc programme using pattern matching
+SELECT 
+    Student_ID, 
+    Full_Name, 
+    Class_Or_Programme, 
+    Date_Of_Birth
+FROM Students
+WHERE Class_Or_Programme LIKE 'B.Tech%' 
+   OR Class_Or_Programme LIKE 'B.Sc%';
+
+-- 7. Get the top 3 highest single fee payments recorded
+SELECT 
+    Receipt_Number, 
+    Student_ID, 
+    Amount_Paid, 
+    Payment_Mode, 
+    Remarks
+FROM Fee_Transactions
+ORDER BY Amount_Paid DESC
+LIMIT 3;
 
